@@ -1204,7 +1204,7 @@
     .tooltip-header a.dict-link:hover { background: var(--black); color: var(--yellow); border-radius: 8px; text-decoration: none; }
     .tooltip-header a.dict-link .dict-go { font-size: .45em; vertical-align: middle; margin-left: .3em; font-weight: bold;
       border: 2px solid currentColor; border-radius: 6px; padding: 0 .3em; white-space: nowrap; }
-    .tooltip-content .vocab-ex { font-family: tauhu-oo, sans-serif; }
+    .tooltip-content .vocab-ex, .tooltip-content .vocab-zh { font-family: tauhu-oo, sans-serif; }
     /* PEN-VOCAB-CSS:END */
   </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -1474,8 +1474,8 @@
       return result;
     }
 
-    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句（tools/pen_upgrade.py 產生，勿手改） */
-    const VOCAB_EXTRA = {"28|彼个":{"ex":"彼个所在，","id":3890},"28|所在":{"ex":"彼个所在，　你毋捌去過","id":4001},"28|毋捌":{"ex":"你毋捌去過","id":1021},"28|捌":{"ex":"我捌聽過白賊七仔的故事。","id":5993},"28|仝款":{"ex":"這兩个皮包仔看著仝款仔仝款。","id":1360},"28|山懸水清":{"part":1,"ex":"雖然仝款山懸水清","id":197},"28|袂":{"ex":"你看袂出來","id":6632},"28|遐":{"ex":"遐的風有淡薄仔透","id":10151},"28|淡薄仔":{"ex":"我遮閣有淡薄仔錢會當借你。","id":7566},"28|透":{"ex":"這條路透車頭。","id":7894},"28|霎霎仔":{"part":1,"ex":"雨霎霎仔落","id":17025},"28|落":{"ex":"貨欲落佇佗位？","id":9862},"28|鳥仔":{"ex":"遐有一隻鳥仔","id":8093},"28|覕":{"ex":"你敢知影伊覕佇佗位？","id":8988},"28|佇":{"ex":"伊這馬佇厝裡咧睏。","id":2858},"28|樹尾頂":{"part":1,"ex":"覕佇樹尾頂唱歌","id":11710},"29|阮":{"ex":"阮想欲替𪜶","id":3401},"29|想欲":{"ex":"我想欲去便所。","id":14370},"29|𪜶":{"ex":"𪜶兩个感情真好。","id":13567},"29|郵便士":{"part":1,"ex":"拜託郵便士","id":16194},"29|揣":{"ex":"揣你的住址","id":8409},"29|予":{"ex":"你予我考慮一下。","id":564},"29|甲":{"ex":"我的腹肚疼甲欲死。","id":1848},"29|滇滇":{"part":1,"ex":"字　寫甲滇滇","id":9683},"29|煞":{"ex":"煞崁佇風景後壁","id":9691},"29|崁":{"ex":"崁佇風景後壁","id":5888},"29|後壁":{"ex":"莫佇後壁講人的歹話。","id":4968}};
+    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句＋華語翻譯（tools/pen_upgrade.py 產生，勿手改） */
+    const VOCAB_EXTRA = {"28|彼个":{"ex":"彼个所在，","zh":"那個地方，","id":3890},"28|所在":{"ex":"彼个所在，　你毋捌去過","zh":"那個地方，你沒去過","id":4001},"28|毋捌":{"ex":"你毋捌去過","zh":"你沒去過","id":1021},"28|捌":{"ex":"我捌聽過白賊七仔的故事。","zh":"我聽過白賊七的故事","id":5993},"28|仝款":{"ex":"這兩个皮包仔看著仝款仔仝款。","zh":"這兩個皮包看起來一模一樣","id":1360},"28|山懸水清":{"part":1,"ex":"雖然仝款山懸水清","zh":"雖然一樣山明水秀","id":197},"28|袂":{"ex":"你看袂出來","zh":"你看不出來","id":6632},"28|遐":{"ex":"遐的風有淡薄仔透","zh":"那裡的風有點大","id":10151},"28|淡薄仔":{"ex":"我遮閣有淡薄仔錢會當借你。","zh":"我這裡還有一點錢可以借你","id":7566},"28|透":{"ex":"這條路透車頭。","zh":"這條路通到車站。","id":7894},"28|霎霎仔":{"part":1,"ex":"雨霎霎仔落","zh":"雨細細地下","id":17025},"28|落":{"ex":"貨欲落佇佗位？","zh":"貨要卸在哪裡？","id":9862},"28|鳥仔":{"ex":"遐有一隻鳥仔","zh":"那裡有一隻鳥","id":8093},"28|覕":{"ex":"你敢知影伊覕佇佗位？","zh":"你知道他躲在哪裡嗎？","id":8988},"28|佇":{"ex":"伊這馬佇厝裡咧睏。","zh":"他現在在家裡睡覺","id":2858},"28|樹尾頂":{"part":1,"ex":"覕佇樹尾頂唱歌","zh":"躲在樹梢上唱歌","id":11710},"29|阮":{"ex":"阮想欲替𪜶","zh":"我們想要替他們","id":3401},"29|想欲":{"ex":"我想欲去便所。","zh":"我想要去廁所。","id":14370},"29|𪜶":{"ex":"𪜶兩个感情真好。","zh":"他們兩個感情很好","id":13567},"29|郵便士":{"part":1,"ex":"拜託郵便士","zh":"拜託郵差","id":16194},"29|揣":{"ex":"揣你的住址","zh":"找你的地址","id":8409},"29|予":{"ex":"你予我考慮一下。","zh":"你讓我考慮一下","id":564},"29|甲":{"ex":"我的腹肚疼甲欲死。","zh":"我的肚子痛得要命","id":1848},"29|滇滇":{"part":1,"ex":"字　寫甲滇滇","zh":"字寫得滿滿的","id":9683},"29|煞":{"ex":"煞崁佇風景後壁","zh":"卻被蓋在風景後面","id":9691},"29|崁":{"ex":"崁佇風景後壁","zh":"蓋在風景後面","id":5888},"29|後壁":{"ex":"莫佇後壁講人的歹話。","zh":"不要在背後說人家的壞話。","id":4968}};
     function vocabExtra(word, page) { return VOCAB_EXTRA[page + '|' + word] || {}; }
     function dictLink(word, page) {
       const x = vocabExtra(word, page);
@@ -1485,7 +1485,8 @@
     }
     function exRow(word, page) {
       const x = vocabExtra(word, page);
-      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>' : '';
+      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>'
+        + (x.zh ? '<div><span class="tooltip-label">翻譯：</span><span class="vocab-zh">' + escapeHtml(x.zh) + '</span></div>' : '') : '';
     }
     /* PEN-VOCAB-EXTRA:END */
     function showTooltip(event, word, roman, chinese, page, order) {

@@ -1221,7 +1221,7 @@
     .tooltip-header a.dict-link:hover { background: var(--black); color: var(--yellow); border-radius: 8px; text-decoration: none; }
     .tooltip-header a.dict-link .dict-go { font-size: .45em; vertical-align: middle; margin-left: .3em; font-weight: bold;
       border: 2px solid currentColor; border-radius: 6px; padding: 0 .3em; white-space: nowrap; }
-    .tooltip-content .vocab-ex { font-family: tauhu-oo, sans-serif; }
+    .tooltip-content .vocab-ex, .tooltip-content .vocab-zh { font-family: tauhu-oo, sans-serif; }
     /* PEN-VOCAB-CSS:END */
   </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -1479,8 +1479,8 @@
       return result;
     }
 
-    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句（tools/pen_upgrade.py 產生，勿手改） */
-    const VOCAB_EXTRA = {"80|糖甘蜜甜":{"ex":"有影是糖甘蜜甜的滋味","id":11841},"80|無":{"ex":"咱無啥物話好講--矣","id":8563},"80|阮":{"ex":"阮兜有袂少樹奶束仔","id":3401},"80|彼个":{"ex":"彼个人就是阮翁啦","id":3890},"80|閣":{"ex":"伊閣欲去佗位遊覽--矣？","id":10906},"80|彼年":{"part":1,"ex":"伊彼年著大病，蹛病院","id":3876},"80|歇熱":{"ex":"後禮拜歇熱欲--來去日本","id":9675},"80|狗蟻":{"ex":"桌頂全全狗蟻","id":4367},"80|佇":{"ex":"我會共藏佇心肝內","id":2858},"80|馬西馬西":{"ex":"伊酒啉甲馬西馬西","id":6821},"80|心肝底":{"part":1,"ex":"心肝底若像針咧揻","id":934},"81|今":{"ex":"今已經暗矣，好歇睏矣","id":572},"81|外":{"ex":"伊看起來五十外歲","id":1410},"81|冬":{"ex":"伊碩士讀四冬才出業","id":1376},"81|矣":{"ex":"我無想欲去--矣","id":3336},"81|嘛":{"ex":"你嘛較差不多咧","id":10384},"81|煞":{"ex":"氣象講好天，煞咧落雨","id":9691},"81|到今":{"ex":"到今你才知","id":3614},"81|目油":{"ex":"我是笑甲流目油","id":1910}};
+    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句＋華語翻譯（tools/pen_upgrade.py 產生，勿手改） */
+    const VOCAB_EXTRA = {"80|糖甘蜜甜":{"ex":"有影是糖甘蜜甜的滋味","zh":"真的是甜蜜蜜的滋味","id":11841},"80|無":{"ex":"咱無啥物話好講--矣","zh":"我們沒什麼話好說了","id":8563},"80|阮":{"ex":"阮兜有袂少樹奶束仔","zh":"我家有不少橡皮筋","id":3401},"80|彼个":{"ex":"彼个人就是阮翁啦","zh":"那個人就是我先生啦","id":3890},"80|閣":{"ex":"伊閣欲去佗位遊覽--矣？","zh":"他又要去哪裡遊覽了？","id":10906},"80|彼年":{"part":1,"ex":"伊彼年著大病，蹛病院","zh":"他那年生了大病，住在醫院","id":3876},"80|歇熱":{"ex":"後禮拜歇熱欲--來去日本","zh":"下禮拜放暑假要去日本","id":9675},"80|狗蟻":{"ex":"桌頂全全狗蟻","zh":"桌上全都是螞蟻","id":4367},"80|佇":{"ex":"我會共藏佇心肝內","zh":"我會把它藏在心裡","id":2858},"80|馬西馬西":{"ex":"伊酒啉甲馬西馬西","zh":"他喝酒喝得醉醺醺的","id":6821},"80|心肝底":{"part":1,"ex":"心肝底若像針咧揻","zh":"心裡好像針在扎","id":934},"81|今":{"ex":"今已經暗矣，好歇睏矣","zh":"現在已經晚了，該休息了","id":572},"81|外":{"ex":"伊看起來五十外歲","zh":"他看起來五十多歲","id":1410},"81|冬":{"ex":"伊碩士讀四冬才出業","zh":"他碩士讀了四年才畢業","id":1376},"81|矣":{"ex":"我無想欲去--矣","zh":"我不想去了","id":3336},"81|嘛":{"ex":"你嘛較差不多咧","zh":"你也適可而止吧","id":10384},"81|煞":{"ex":"氣象講好天，煞咧落雨","zh":"氣象說是晴天，竟然在下雨","id":9691},"81|到今":{"ex":"到今你才知","zh":"到現在你才知道！","id":3614},"81|目油":{"ex":"我是笑甲流目油","zh":"我笑到流眼淚","id":1910}};
     function vocabExtra(word, page) { return VOCAB_EXTRA[page + '|' + word] || {}; }
     function dictLink(word, page) {
       const x = vocabExtra(word, page);
@@ -1490,7 +1490,8 @@
     }
     function exRow(word, page) {
       const x = vocabExtra(word, page);
-      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>' : '';
+      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>'
+        + (x.zh ? '<div><span class="tooltip-label">翻譯：</span><span class="vocab-zh">' + escapeHtml(x.zh) + '</span></div>' : '') : '';
     }
     /* PEN-VOCAB-EXTRA:END */
     function showTooltip(event, word, roman, chinese, page, order) {

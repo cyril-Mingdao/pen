@@ -1204,7 +1204,7 @@
     .tooltip-header a.dict-link:hover { background: var(--black); color: var(--yellow); border-radius: 8px; text-decoration: none; }
     .tooltip-header a.dict-link .dict-go { font-size: .45em; vertical-align: middle; margin-left: .3em; font-weight: bold;
       border: 2px solid currentColor; border-radius: 6px; padding: 0 .3em; white-space: nowrap; }
-    .tooltip-content .vocab-ex { font-family: tauhu-oo, sans-serif; }
+    .tooltip-content .vocab-ex, .tooltip-content .vocab-zh { font-family: tauhu-oo, sans-serif; }
     /* PEN-VOCAB-CSS:END */
   </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -1452,8 +1452,8 @@
       return result;
     }
 
-    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句（tools/pen_upgrade.py 產生，勿手改） */
-    const VOCAB_EXTRA = {"8|行":{"ex":"遐有窟仔，行路愛細膩","id":2605},"8|傱":{"ex":"你咧傱啥物？","id":9285},"8|毋但":{"ex":"我看伊做的歹代誌毋但按呢","id":921},"8|嘛":{"ex":"遮的嘛攏是好的","id":10384},"8|吐劍光":{"part":1,"ex":"彼身布袋戲尪仔會吐劍光","id":2119},"9|膨風":{"ex":"伊上愛膨風，你莫予伊騙去","id":11868},"9|精傱":{"ex":"莫閣亂矣，你嘛較精傱咧","id":29798},"9|莫":{"ex":"你莫烏白呸喙瀾！","id":7813},"9|弄":{"ex":"弄布袋戲尪仔","id":3129},"9|身":{"ex":"戲臺頂有三身尪仔咧走相逐","id":3392},"9|戇":{"ex":"你莫戇矣！伊袂交予你的","id":13412},"9|無聲無說":{"ex":"伊無聲無說行入來，害我驚一趒","id":8678},"9|消風":{"ex":"伊自中風了後，就親像消風的雞胿仔仝款","id":6269}};
+    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句＋華語翻譯（tools/pen_upgrade.py 產生，勿手改） */
+    const VOCAB_EXTRA = {"8|行":{"ex":"遐有窟仔，行路愛細膩","zh":"那裡有坑洞，走路要小心","id":2605},"8|傱":{"ex":"你咧傱啥物？","zh":"你在忙什麼？","id":9285},"8|毋但":{"ex":"我看伊做的歹代誌毋但按呢","zh":"我看他做的壞事不只這樣","id":921},"8|嘛":{"ex":"遮的嘛攏是好的","zh":"這些也都是好的","id":10384},"8|吐劍光":{"part":1,"ex":"彼身布袋戲尪仔會吐劍光","zh":"那尊布袋戲偶會口吐劍光","id":2119},"9|膨風":{"ex":"伊上愛膨風，你莫予伊騙去","zh":"他最愛吹牛，你不要被他騙了","id":11868},"9|精傱":{"ex":"莫閣亂矣，你嘛較精傱咧","zh":"不要再胡鬧了，你也機靈一點","id":29798},"9|莫":{"ex":"你莫烏白呸喙瀾！","zh":"你不要亂吐口水！","id":7813},"9|弄":{"ex":"弄布袋戲尪仔","zh":"玩布袋戲偶","id":3129},"9|身":{"ex":"戲臺頂有三身尪仔咧走相逐","zh":"戲台上有三尊戲偶在互相追逐","id":3392},"9|戇":{"ex":"你莫戇矣！伊袂交予你的","zh":"你別傻了！他不會交給你的","id":13412},"9|無聲無說":{"ex":"伊無聲無說行入來，害我驚一趒","zh":"他不聲不響地走進來，害我嚇一跳","id":8678},"9|消風":{"ex":"伊自中風了後，就親像消風的雞胿仔仝款","zh":"他自從中風之後，就像洩了氣的氣球一樣","id":6269}};
     function vocabExtra(word, page) { return VOCAB_EXTRA[page + '|' + word] || {}; }
     function dictLink(word, page) {
       const x = vocabExtra(word, page);
@@ -1463,7 +1463,8 @@
     }
     function exRow(word, page) {
       const x = vocabExtra(word, page);
-      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>' : '';
+      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>'
+        + (x.zh ? '<div><span class="tooltip-label">翻譯：</span><span class="vocab-zh">' + escapeHtml(x.zh) + '</span></div>' : '') : '';
     }
     /* PEN-VOCAB-EXTRA:END */
     function showTooltip(event, word, roman, chinese, page, order) {

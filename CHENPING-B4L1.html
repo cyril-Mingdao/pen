@@ -1204,7 +1204,7 @@
     .tooltip-header a.dict-link:hover { background: var(--black); color: var(--yellow); border-radius: 8px; text-decoration: none; }
     .tooltip-header a.dict-link .dict-go { font-size: .45em; vertical-align: middle; margin-left: .3em; font-weight: bold;
       border: 2px solid currentColor; border-radius: 6px; padding: 0 .3em; white-space: nowrap; }
-    .tooltip-content .vocab-ex { font-family: tauhu-oo, sans-serif; }
+    .tooltip-content .vocab-ex, .tooltip-content .vocab-zh { font-family: tauhu-oo, sans-serif; }
     /* PEN-VOCAB-CSS:END */
   </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -1466,8 +1466,8 @@
       return result;
     }
 
-    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句（tools/pen_upgrade.py 產生，勿手改） */
-    const VOCAB_EXTRA = {"8|葩":{"ex":"客廳點一葩電火","id":9975},"8|佇":{"ex":"伊這馬佇厝裡咧睏","id":2858},"8|丈":{"ex":"這條索仔有一丈長","id":161},"8|若":{"ex":"天若烏就毋敢出門","id":5450},"8|化":{"ex":"風真透，蠟燭予風吹化去","id":771},"8|天光":{"ex":"天光矣，你好起來讀冊矣","id":887},"8|日頭":{"ex":"今仔日的日頭真猛","id":1168},"8|若無":{"ex":"予我一个，若無就準拄煞","id":5480},"8|理想":{"ex":"這擺考試考了無蓋理想","id":22246},"8|賰":{"ex":"阿媽叫我共食賰的菜收入去菜櫥","id":11906},"8|宛然":{"ex":"宛然失光明。","id":3852},"9|佇":{"ex":"伊這馬佇厝裡咧睏","id":2858},"9|相揣":{"ex":"阮約佇車頭相揣","id":14151},"9|毋免":{"ex":"代誌做好矣，你毋免來矣","id":922},"9|世路":{"part":1,"ex":"世路歹行，愛有耐心","id":1292},"9|家己":{"ex":"欲成功愛靠家己認真拍拚","id":5899},"9|人生":{"ex":"人生親像一齣戲","id":87},"9|逐位":{"part":1,"ex":"春天到，逐位攏有花","id":7895},"9|攏":{"ex":"阿明共退休金攏提去炒股票","id":12772}};
+    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句＋華語翻譯（tools/pen_upgrade.py 產生，勿手改） */
+    const VOCAB_EXTRA = {"8|葩":{"ex":"客廳點一葩電火","zh":"客廳點一盞燈","id":9975},"8|佇":{"ex":"伊這馬佇厝裡咧睏","zh":"他現在在家裡睡覺","id":2858},"8|丈":{"ex":"這條索仔有一丈長","zh":"這條繩子有一丈長","id":161},"8|若":{"ex":"天若烏就毋敢出門","zh":"天如果黑了就不敢出門","id":5450},"8|化":{"ex":"風真透，蠟燭予風吹化去","zh":"風很大，蠟燭被風吹熄了","id":771},"8|天光":{"ex":"天光矣，你好起來讀冊矣","zh":"天亮了，你該起來讀書了","id":887},"8|日頭":{"ex":"今仔日的日頭真猛","zh":"今天的太陽很大","id":1168},"8|若無":{"ex":"予我一个，若無就準拄煞","zh":"給我一個，不然就算了","id":5480},"8|理想":{"ex":"這擺考試考了無蓋理想","zh":"這次考試考得不太理想","id":22246},"8|賰":{"ex":"阿媽叫我共食賰的菜收入去菜櫥","zh":"奶奶叫我把吃剩的菜收進菜櫥","id":11906},"8|宛然":{"ex":"宛然失光明。","zh":"好像失去了光明。","id":3852},"9|佇":{"ex":"伊這馬佇厝裡咧睏","zh":"他現在在家裡睡覺","id":2858},"9|相揣":{"ex":"阮約佇車頭相揣","zh":"我們約在車站碰面","id":14151},"9|毋免":{"ex":"代誌做好矣，你毋免來矣","zh":"事情做好了，你不用來了","id":922},"9|世路":{"part":1,"ex":"世路歹行，愛有耐心","zh":"世路難行，要有耐心","id":1292},"9|家己":{"ex":"欲成功愛靠家己認真拍拚","zh":"要成功得靠自己認真努力","id":5899},"9|人生":{"ex":"人生親像一齣戲","zh":"人生好像一齣戲","id":87},"9|逐位":{"part":1,"ex":"春天到，逐位攏有花","zh":"春天到了，到處都有花","id":7895},"9|攏":{"ex":"阿明共退休金攏提去炒股票","zh":"阿明把退休金都拿去炒股票","id":12772}};
     function vocabExtra(word, page) { return VOCAB_EXTRA[page + '|' + word] || {}; }
     function dictLink(word, page) {
       const x = vocabExtra(word, page);
@@ -1477,7 +1477,8 @@
     }
     function exRow(word, page) {
       const x = vocabExtra(word, page);
-      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>' : '';
+      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>'
+        + (x.zh ? '<div><span class="tooltip-label">翻譯：</span><span class="vocab-zh">' + escapeHtml(x.zh) + '</span></div>' : '') : '';
     }
     /* PEN-VOCAB-EXTRA:END */
     function showTooltip(event, word, roman, chinese, page, order) {

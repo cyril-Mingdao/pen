@@ -1180,7 +1180,7 @@
     .tooltip-header a.dict-link:hover { background: var(--black); color: var(--yellow); border-radius: 8px; text-decoration: none; }
     .tooltip-header a.dict-link .dict-go { font-size: .45em; vertical-align: middle; margin-left: .3em; font-weight: bold;
       border: 2px solid currentColor; border-radius: 6px; padding: 0 .3em; white-space: nowrap; }
-    .tooltip-content .vocab-ex { font-family: tauhu-oo, sans-serif; }
+    .tooltip-content .vocab-ex, .tooltip-content .vocab-zh { font-family: tauhu-oo, sans-serif; }
     /* PEN-VOCAB-CSS:END */
   </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -1447,8 +1447,8 @@
       return result;
     }
 
-    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句（tools/pen_upgrade.py 產生，勿手改） */
-    const VOCAB_EXTRA = {"8|對":{"ex":"伊行對車頭去","id":10442},"8|今仔日":{"ex":"今仔日是我的生日","id":629},"8|欲":{"ex":"定定都睏到欲上課矣才欲起來","id":7469},"8|逐工":{"ex":"我逐工騎跤踏車運動","id":14301},"8|呵咾":{"ex":"你一直共我呵咾，我會歹勢","id":3718},"8|家己":{"ex":"欲成功愛靠家己認真拍拚","id":5899},"8|上":{"ex":"無紮齒抿仔，上少嘛著漉喙","id":164},"8|𠢕":{"ex":"阿母誠𠢕佮人講價","id":13471},"8|媠":{"ex":"彼个查某囡仔真媠","id":8285},"8|佮":{"ex":"我欲佮伊來去看電影","id":3524},"8|仝":{"ex":"口味有無仝款的變化","id":1305},"8|親像":{"ex":"𪜶兩个好甲親像兄弟仔仝款","id":11940},"8|攏":{"ex":"阿明共退休金攏提去炒股票","id":12772},"8|款":{"ex":"敢若會落雨的款","id":8519},"8|咱":{"ex":"咱著愛較斟酌咧","id":4776},"9|西北雨":{"ex":"西北雨落袂過田岸","id":2838},"9|一目𥍉":{"ex":"一目𥍉仔大學四年就過去矣","id":17729},"9|連鞭":{"ex":"你小等一下，連鞭就好矣","id":7995},"9|過去":{"ex":"代誌已經過去矣","id":10168},"9|紲":{"ex":"賰的工課我紲落去做就好","id":7721},"9|落":{"ex":"欲落雨矣，出門愛紮雨傘","id":9862},"9|虹":{"ex":"虹誠媠，毋過一時仔就無去矣","id":5456},"9|色水":{"ex":"這領衫的色水袂䆀","id":2625},"9|無":{"ex":"伊規禮拜攏無去學校","id":8563},"9|煩惱":{"ex":"醫生講伊無要緊，你毋免煩惱","id":9727}};
+    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句＋華語翻譯（tools/pen_upgrade.py 產生，勿手改） */
+    const VOCAB_EXTRA = {"8|對":{"ex":"伊行對車頭去","zh":"他朝車站走去","id":10442},"8|今仔日":{"ex":"今仔日是我的生日","zh":"今天是我的生日","id":629},"8|欲":{"ex":"定定都睏到欲上課矣才欲起來","zh":"常常都睡到要上課了才起來","id":7469},"8|逐工":{"ex":"我逐工騎跤踏車運動","zh":"我每天騎腳踏車運動","id":14301},"8|呵咾":{"ex":"你一直共我呵咾，我會歹勢","zh":"你一直稱讚我，我會不好意思","id":3718},"8|家己":{"ex":"欲成功愛靠家己認真拍拚","zh":"要成功得靠自己認真努力","id":5899},"8|上":{"ex":"無紮齒抿仔，上少嘛著漉喙","zh":"沒帶牙刷，至少也要漱口","id":164},"8|𠢕":{"ex":"阿母誠𠢕佮人講價","zh":"媽媽很會跟人講價","id":13471},"8|媠":{"ex":"彼个查某囡仔真媠","zh":"那個女孩子很漂亮","id":8285},"8|佮":{"ex":"我欲佮伊來去看電影","zh":"我要和他去看電影","id":3524},"8|仝":{"ex":"口味有無仝款的變化","zh":"口味有不一樣的變化","id":1305},"8|親像":{"ex":"𪜶兩个好甲親像兄弟仔仝款","zh":"他們兩個好得像兄弟一樣","id":11940},"8|攏":{"ex":"阿明共退休金攏提去炒股票","zh":"阿明把退休金都拿去炒股票","id":12772},"8|款":{"ex":"敢若會落雨的款","zh":"好像會下雨的樣子","id":8519},"8|咱":{"ex":"咱著愛較斟酌咧","zh":"我們要多注意一點","id":4776},"9|西北雨":{"ex":"西北雨落袂過田岸","zh":"雷陣雨下不過田埂","id":2838},"9|一目𥍉":{"ex":"一目𥍉仔大學四年就過去矣","zh":"一眨眼大學四年就過去了","id":17729},"9|連鞭":{"ex":"你小等一下，連鞭就好矣","zh":"你稍等一下，馬上就好了","id":7995},"9|過去":{"ex":"代誌已經過去矣","zh":"事情已經過去了","id":10168},"9|紲":{"ex":"賰的工課我紲落去做就好","zh":"剩下的工作我接著做就好","id":7721},"9|落":{"ex":"欲落雨矣，出門愛紮雨傘","zh":"要下雨了，出門要帶雨傘","id":9862},"9|虹":{"ex":"虹誠媠，毋過一時仔就無去矣","zh":"彩虹很美，不過一下子就不見了","id":5456},"9|色水":{"ex":"這領衫的色水袂䆀","zh":"這件衣服的顏色不錯","id":2625},"9|無":{"ex":"伊規禮拜攏無去學校","zh":"他整個禮拜都沒去學校","id":8563},"9|煩惱":{"ex":"醫生講伊無要緊，你毋免煩惱","zh":"醫生說他沒關係，你不用擔心","id":9727}};
     function vocabExtra(word, page) { return VOCAB_EXTRA[page + '|' + word] || {}; }
     function dictLink(word, page) {
       const x = vocabExtra(word, page);
@@ -1458,7 +1458,8 @@
     }
     function exRow(word, page) {
       const x = vocabExtra(word, page);
-      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>' : '';
+      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>'
+        + (x.zh ? '<div><span class="tooltip-label">翻譯：</span><span class="vocab-zh">' + escapeHtml(x.zh) + '</span></div>' : '') : '';
     }
     /* PEN-VOCAB-EXTRA:END */
     function showTooltip(event, word, roman, chinese, page, order) {

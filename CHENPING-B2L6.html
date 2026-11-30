@@ -1204,7 +1204,7 @@
     .tooltip-header a.dict-link:hover { background: var(--black); color: var(--yellow); border-radius: 8px; text-decoration: none; }
     .tooltip-header a.dict-link .dict-go { font-size: .45em; vertical-align: middle; margin-left: .3em; font-weight: bold;
       border: 2px solid currentColor; border-radius: 6px; padding: 0 .3em; white-space: nowrap; }
-    .tooltip-content .vocab-ex { font-family: tauhu-oo, sans-serif; }
+    .tooltip-content .vocab-ex, .tooltip-content .vocab-zh { font-family: tauhu-oo, sans-serif; }
     /* PEN-VOCAB-CSS:END */
   </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -1473,8 +1473,8 @@
       return result;
     }
 
-    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句（tools/pen_upgrade.py 產生，勿手改） */
-    const VOCAB_EXTRA = {"88|中央":{"ex":"中央山脈真懸","id":13607},"88|伊":{"ex":"若講甲伊知，喙鬚會拍結","id":2047},"88|攬絚絚":{"part":1,"ex":"囡仔共阿母攬絚絚","id":13328},"88|拍開":{"ex":"窗仔門共拍開，按呢較通風","id":18469},"88|予":{"ex":"我予你一个面子，這件代誌就準拄煞","id":564},"88|看著":{"part":1,"ex":"看著日頭落山就好來轉矣","id":5307},"88|咱":{"ex":"咱著愛較斟酌咧","id":4776},"88|雺霧":{"ex":"透早山頂罩雺霧","id":10351},"88|罩":{"ex":"烏雲罩規个天","id":9812},"88|佇":{"ex":"伊這馬佇厝裡咧睏","id":2858},"88|毋願":{"ex":"伊毋願共你鬥相共","id":1199},"88|心內":{"ex":"伊心內真歡喜","id":14584},"88|鬱卒":{"ex":"考無好，伊規工真鬱卒","id":13433},"88|操煩":{"ex":"你莫為著我的代誌操煩","id":11683},"88|佮":{"ex":"我欲佮伊來去看電影","id":3524},"89|毋是":{"ex":"這毋是我的","id":990},"89|眠夢":{"ex":"伊昨暝眠夢去日月潭","id":6415},"89|阮":{"ex":"阮欲走矣，你咧？","id":3401},"89|自在":{"ex":"佇庄跤生活真自在","id":2650},"89|予人":{"part":1,"ex":"伊認真讀冊，予人呵咾","id":564}};
+    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句＋華語翻譯（tools/pen_upgrade.py 產生，勿手改） */
+    const VOCAB_EXTRA = {"88|中央":{"ex":"中央山脈真懸","zh":"中央山脈很高","id":13607},"88|伊":{"ex":"若講甲伊知，喙鬚會拍結","zh":"如果講給他知道，他會很頭痛","id":2047},"88|攬絚絚":{"part":1,"ex":"囡仔共阿母攬絚絚","zh":"孩子把媽媽抱得緊緊的","id":13328},"88|拍開":{"ex":"窗仔門共拍開，按呢較通風","zh":"把窗戶打開，這樣比較通風","id":18469},"88|予":{"ex":"我予你一个面子，這件代誌就準拄煞","zh":"我給你一個面子，這件事就算了","id":564},"88|看著":{"part":1,"ex":"看著日頭落山就好來轉矣","zh":"看到太陽下山就該回去了","id":5307},"88|咱":{"ex":"咱著愛較斟酌咧","zh":"我們要多注意一點","id":4776},"88|雺霧":{"ex":"透早山頂罩雺霧","zh":"一大早山上籠罩著霧","id":10351},"88|罩":{"ex":"烏雲罩規个天","zh":"烏雲籠罩整個天空","id":9812},"88|佇":{"ex":"伊這馬佇厝裡咧睏","zh":"他現在在家裡睡覺","id":2858},"88|毋願":{"ex":"伊毋願共你鬥相共","zh":"他不願意幫你的忙","id":1199},"88|心內":{"ex":"伊心內真歡喜","zh":"他心裡很高興","id":14584},"88|鬱卒":{"ex":"考無好，伊規工真鬱卒","zh":"沒考好，他整天很鬱悶","id":13433},"88|操煩":{"ex":"你莫為著我的代誌操煩","zh":"你不要為了我的事操心煩惱","id":11683},"88|佮":{"ex":"我欲佮伊來去看電影","zh":"我要和他去看電影","id":3524},"89|毋是":{"ex":"這毋是我的","zh":"這不是我的","id":990},"89|眠夢":{"ex":"伊昨暝眠夢去日月潭","zh":"他昨晚夢見去日月潭","id":6415},"89|阮":{"ex":"阮欲走矣，你咧？","zh":"我們要走了，你呢？","id":3401},"89|自在":{"ex":"佇庄跤生活真自在","zh":"在鄉下生活很自在","id":2650},"89|予人":{"part":1,"ex":"伊認真讀冊，予人呵咾","zh":"他認真讀書，受人稱讚","id":564}};
     function vocabExtra(word, page) { return VOCAB_EXTRA[page + '|' + word] || {}; }
     function dictLink(word, page) {
       const x = vocabExtra(word, page);
@@ -1484,7 +1484,8 @@
     }
     function exRow(word, page) {
       const x = vocabExtra(word, page);
-      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>' : '';
+      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>'
+        + (x.zh ? '<div><span class="tooltip-label">翻譯：</span><span class="vocab-zh">' + escapeHtml(x.zh) + '</span></div>' : '') : '';
     }
     /* PEN-VOCAB-EXTRA:END */
     function showTooltip(event, word, roman, chinese, page, order) {

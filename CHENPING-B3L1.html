@@ -1204,7 +1204,7 @@
     .tooltip-header a.dict-link:hover { background: var(--black); color: var(--yellow); border-radius: 8px; text-decoration: none; }
     .tooltip-header a.dict-link .dict-go { font-size: .45em; vertical-align: middle; margin-left: .3em; font-weight: bold;
       border: 2px solid currentColor; border-radius: 6px; padding: 0 .3em; white-space: nowrap; }
-    .tooltip-content .vocab-ex { font-family: tauhu-oo, sans-serif; }
+    .tooltip-content .vocab-ex, .tooltip-content .vocab-zh { font-family: tauhu-oo, sans-serif; }
     /* PEN-VOCAB-CSS:END */
   </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -1474,8 +1474,8 @@
       return result;
     }
 
-    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句（tools/pen_upgrade.py 產生，勿手改） */
-    const VOCAB_EXTRA = {"8|姑娘":{"ex":"伊做姑娘的時真媠","id":3788},"8|時陣":{"ex":"你啥物時陣欲轉來？","id":6036},"8|阿母":{"ex":"阿母咧灶跤煮飯","id":4524},"8|頭毛":{"ex":"伊的頭毛生成是虯的","id":12041},"8|烏金":{"ex":"伊的頭鬃烏金柔軟","id":6265},"8|閣":{"ex":"厝主閣喝欲起厝稅矣","id":10906},"8|親像":{"ex":"𪜶兩个好甲親像兄弟仔仝款","id":11940},"8|仝款":{"ex":"這兩个皮包仔看著仝款仔仝款","id":1360},"8|少年家":{"ex":"彼个少年家真有禮貌","id":903},"8|心肝":{"ex":"你是阿母的心肝","id":934},"8|予":{"ex":"我予你一个面子，這件代誌就準拄煞","id":564},"8|化解":{"ex":"一句好話會當化解冤仇","id":23563},"8|一度":{"part":1,"ex":"伊一度想欲放棄","id":2},"8|浪子":{"ex":"浪子回頭金不換","id":6159},"9|阮":{"ex":"阮欲走矣，你咧？","id":3401},"9|阿母":{"ex":"阿母咧灶跤煮飯","id":4524},"9|頭毛":{"ex":"伊的頭毛生成是虯的","id":12041},"9|閣":{"ex":"厝主閣喝欲起厝稅矣","id":10906},"9|親像":{"ex":"𪜶兩个好甲親像兄弟仔仝款","id":11940},"9|寒天":{"ex":"寒天的時陣，愛穿較燒咧","id":8300},"9|日頭":{"ex":"今仔日的日頭真猛","id":1168},"9|大漢":{"ex":"囡仔若大漢，爸母就輕鬆矣","id":495},"9|了後":{"ex":"你出門了後，伊就醒矣","id":113},"9|已經":{"ex":"糖仔已經攏分了矣","id":22106},"9|光彩":{"ex":"天星的光彩真媠","id":25548},"9|天頂":{"ex":"天頂天公，地下母舅公","id":1062},"9|層":{"ex":"這層代誌我來處理","id":11008}};
+    /* PEN-VOCAB-EXTRA:BEGIN 字卡辭典連結＋學思達講義例句＋華語翻譯（tools/pen_upgrade.py 產生，勿手改） */
+    const VOCAB_EXTRA = {"8|姑娘":{"ex":"伊做姑娘的時真媠","zh":"她當小姐的時候很漂亮","id":3788},"8|時陣":{"ex":"你啥物時陣欲轉來？","zh":"你什麼時候要回來？","id":6036},"8|阿母":{"ex":"阿母咧灶跤煮飯","zh":"媽媽在廚房煮飯","id":4524},"8|頭毛":{"ex":"伊的頭毛生成是虯的","zh":"他的頭髮天生是捲的","id":12041},"8|烏金":{"ex":"伊的頭鬃烏金柔軟","zh":"她的頭髮烏黑柔軟","id":6265},"8|閣":{"ex":"厝主閣喝欲起厝稅矣","zh":"房東又說要漲房租了","id":10906},"8|親像":{"ex":"𪜶兩个好甲親像兄弟仔仝款","zh":"他們兩個好得像兄弟一樣","id":11940},"8|仝款":{"ex":"這兩个皮包仔看著仝款仔仝款","zh":"這兩個皮包看起來一模一樣","id":1360},"8|少年家":{"ex":"彼个少年家真有禮貌","zh":"那個年輕人很有禮貌","id":903},"8|心肝":{"ex":"你是阿母的心肝","zh":"你是媽媽的心肝寶貝","id":934},"8|予":{"ex":"我予你一个面子，這件代誌就準拄煞","zh":"我給你一個面子，這件事就算了","id":564},"8|化解":{"ex":"一句好話會當化解冤仇","zh":"一句好話可以化解冤仇","id":23563},"8|一度":{"part":1,"ex":"伊一度想欲放棄","zh":"他一度想要放棄","id":2},"8|浪子":{"ex":"浪子回頭金不換","zh":"浪子回頭金不換","id":6159},"9|阮":{"ex":"阮欲走矣，你咧？","zh":"我們要走了，你呢？","id":3401},"9|阿母":{"ex":"阿母咧灶跤煮飯","zh":"媽媽在廚房煮飯","id":4524},"9|頭毛":{"ex":"伊的頭毛生成是虯的","zh":"他的頭髮天生是捲的","id":12041},"9|閣":{"ex":"厝主閣喝欲起厝稅矣","zh":"房東又說要漲房租了","id":10906},"9|親像":{"ex":"𪜶兩个好甲親像兄弟仔仝款","zh":"他們兩個好得像兄弟一樣","id":11940},"9|寒天":{"ex":"寒天的時陣，愛穿較燒咧","zh":"冬天的時候，要穿暖一點","id":8300},"9|日頭":{"ex":"今仔日的日頭真猛","zh":"今天的太陽很大","id":1168},"9|大漢":{"ex":"囡仔若大漢，爸母就輕鬆矣","zh":"孩子如果長大，父母就輕鬆了","id":495},"9|了後":{"ex":"你出門了後，伊就醒矣","zh":"你出門之後，他就醒了","id":113},"9|已經":{"ex":"糖仔已經攏分了矣","zh":"糖果已經都分完了","id":22106},"9|光彩":{"ex":"天星的光彩真媠","zh":"星星的光芒很美","id":25548},"9|天頂":{"ex":"天頂天公，地下母舅公","zh":"天上天公最大，地上舅公最大","id":1062},"9|層":{"ex":"這層代誌我來處理","zh":"這件事我來處理","id":11008}};
     function vocabExtra(word, page) { return VOCAB_EXTRA[page + '|' + word] || {}; }
     function dictLink(word, page) {
       const x = vocabExtra(word, page);
@@ -1485,7 +1485,8 @@
     }
     function exRow(word, page) {
       const x = vocabExtra(word, page);
-      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>' : '';
+      return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>'
+        + (x.zh ? '<div><span class="tooltip-label">翻譯：</span><span class="vocab-zh">' + escapeHtml(x.zh) + '</span></div>' : '') : '';
     }
     /* PEN-VOCAB-EXTRA:END */
     function showTooltip(event, word, roman, chinese, page, order) {
