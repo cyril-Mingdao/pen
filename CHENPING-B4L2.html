@@ -1541,6 +1541,29 @@
       return x.ex ? '<div><span class="tooltip-label">例句：</span><span class="vocab-ex">' + escapeHtml(x.ex) + '</span></div>'
         + (x.zh ? '<div><span class="tooltip-label">翻譯：</span><span class="vocab-zh">' + escapeHtml(x.zh) + '</span></div>' : '') : '';
     }
+    /* 字卡一定落在可見範圍（扣掉底部播放列）：放不下先改放詞的上方，再往上推，仍太高就限高、字卡內捲動。
+       高度用 offsetHeight（popIn 動畫的 scale 會讓 getBoundingClientRect 變小） */
+    function fitTooltipInView(tip, rect) {
+      const bar = document.querySelector('.player-bar');
+      let barH = 0;
+      if (bar && !bar.classList.contains('collapsed')) barH = Math.max(0, window.innerHeight - bar.getBoundingClientRect().top);
+      const vTop = 10, vBot = window.innerHeight - barH - 10, avail = Math.max(120, vBot - vTop);
+      tip.style.maxHeight = ''; tip.style.overflowY = '';
+      let h = tip.offsetHeight;
+      if (h > avail) { tip.style.maxHeight = avail + 'px'; tip.style.overflowY = 'auto'; h = avail; }
+      let t = parseFloat(tip.style.top) - window.scrollY;
+      if (t + h > vBot && rect.top - h - 10 >= vTop && window.innerWidth <= 768) t = rect.top - h - 10;
+      if (t + h > vBot) t = vBot - h;
+      if (t < vTop) t = vTop;
+      tip.style.top = (t + window.scrollY) + 'px';
+      if (window.innerWidth > 768) {  // 手機版 CSS 已固定 left:5%、寬 90%
+        const vw = document.documentElement.clientWidth;
+        let l = parseFloat(tip.style.left);
+        if (l + tip.offsetWidth > vw - 10) l = vw - 10 - tip.offsetWidth;
+        if (l < 10) l = 10;
+        tip.style.left = l + 'px';
+      }
+    }
     /* PEN-VOCAB-EXTRA:END */
     function showTooltip(event, word, roman, chinese, page, order) {
       const existingTooltip = document.querySelector('.tooltip');
@@ -1613,6 +1636,7 @@
 
         tooltip.style.left = left + 'px';
         tooltip.style.top = top + 'px';
+        fitTooltipInView(tooltip, rect);
       }, 0);
     }
 
