@@ -1214,12 +1214,49 @@
     .header .page-author { font-size: 1.05em; margin: 10px 0 0; font-weight: normal; opacity: .9; line-height: 1.2; font-family: tauhu-oo, sans-serif; }
     @media (max-width: 768px) { .header .page-author { font-size: .9em; margin-top: 6px; } }
   </style>
- </head>
+   <style id="player-copy-style">
+    /* 版權列：放在播放列右下角（取代原本頁首右上角的製作列）© 2026 詹宗龍（臺中明道中學） */
+    .player-bar { padding-bottom: 24px; }
+    .player-copy { position: absolute; right: 18px; bottom: 5px; font-size: .72em; color: rgba(255,255,255,.8); white-space: nowrap; pointer-events: none; font-family: tauhu-oo, sans-serif; }
+    @media (max-width: 768px) { .player-bar { padding-bottom: 22px; } .player-copy { right: 10px; bottom: 4px; font-size: .66em; } }
+    @media (max-height: 520px) { .player-bar { padding-bottom: 20px; } .player-copy { bottom: 3px; font-size: .62em; } }
+  </style>
+   <style id="full-width-style">
+    /* 左右滿版：課文區不限寬、不留白邊 © 2026 詹宗龍（臺中明道中學） */
+    .container { max-width: none !important; width: 100%; } /* Tailwind CDN 的 .container 會依螢幕寬度設上限，要用 !important 蓋過 */
+    body { padding-left: 12px; padding-right: 12px; }
+    @media (max-width: 768px) { body { padding-left: 8px; padding-right: 8px; } }
+  </style>
+   <style id="bar-narrow-style">
+    /* 直式／中等寬度（1024px 以下）：播放列改兩列（上：目前句子＋時間軸＋授權／下：控制鈕置中），避免文字區被按鈕擠成一條直線 */
+    @media (max-width: 1024px) {
+      .player-bar { flex-wrap: wrap; }
+      .player-info { flex: 1 1 100%; }
+      .player-controls { flex: 1 1 100%; justify-content: center; }
+    }
+  </style>
+  <script id="bar-pad-script">
+    /* 課文底部留白＝播放列實際高度，最後一句不會被播放列蓋住 © 2026 詹宗龍（臺中明道中學） */
+    (function () {
+      function fit() {
+        var b = document.getElementById('player-bar');
+        if (!b) return;
+        var h = b.classList.contains('collapsed') ? 0 : b.offsetHeight;
+        document.body.style.paddingBottom = Math.max(112, h + 24) + 'px';
+      }
+      window.addEventListener('load', function () {
+        fit();
+        var b = document.getElementById('player-bar');
+        if (window.ResizeObserver && b) new ResizeObserver(fit).observe(b);
+        window.addEventListener('resize', fit);
+      });
+    })();
+  </script>
+</head>
  <body>
   <main>
    <div class="container">
     <header class="header">
-     <div class="credit-author">臺中明道中學　詹宗龍　製作</div>
      <h1 id="page-title">📖自學點讀筆 📖</h1>
      <h2 id="page-subtitle">育達長鴻版國中第2冊 第3課 阿媽的目屎</h2>
      <div id="page-author" class="page-author">作者：向陽</div>
@@ -1251,6 +1288,7 @@
     <a class="pbtn quiz-link" id="btn-quiz" href="https://cyril-mingdao.github.io/Voice-test/YUDA-B4L3.html" target="_blank" rel="noopener" title="另開視窗進入本課的朗讀線上測驗">📝 開始測驗</a>
     <button class="pbtn" id="btn-fold" title="完全收起播放列">⌄</button>
    </div>
+     <div class="player-copy">© 2026 詹宗龍（臺中明道中學）</div>
   </div>
 
   <button class="bar-handle hidden" id="bar-handle" title="展開播放列">⌃ 播放器</button>
