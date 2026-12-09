@@ -3367,5 +3367,48 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].targe
 addEventListener('resize',sched);place();
 })();</script>
 <!--/GAMEQR-->
+<style id="page-count-style">
+  /* 每頁字數（不含標點）© 2026 詹宗龍（臺中明道中學） */
+  .page-count { text-align: right; margin-top: 10px; font-size: .95em; font-weight: bold; color: #111111; font-family: tauhu-oo, sans-serif; white-space: nowrap; }
+  .page-count b { display: inline-block; background: #FFD400; color: #111111; border: 2px solid #111111; border-radius: 999px; padding: 0 .6em; margin: 0 .25em; }
+  @media (max-width: 768px) { .page-count { font-size: .85em; margin-top: 6px; } }
+</style>
+<script id="page-count-script">
+  /* 每頁字數：漢字每字 1、課文羅馬字每音節 1、英文單字／數字串各 1；括號拼音註解與標點不算 © 2026 詹宗龍（臺中明道中學） */
+  (function () {
+    function count(t) {
+      t = String(t || '').replace(/[(（][^)）]*[)）]/g, function (m) {
+        return /[\u3400-\u9fff\uf900-\ufaff]|[\ud840-\ud87f]/.test(m) ? m : ' ';
+      });
+      var n = 0, m;
+      n += (t.match(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]|[\ud840-\ud87f][\udc00-\udfff]/g) || []).length;
+      var words = t.match(/[A-Za-z\u00c0-\u024f\u1e00-\u1eff\u0300-\u036f\u0358\u030b\u030d-]+/g) || [];
+      words.forEach(function (w) {
+        w.split('-').forEach(function (s) { if (/[A-Za-z\u00c0-\u024f\u1e00-\u1eff]/.test(s)) n++; });
+      });
+      n += (t.match(/[0-9０-９]+/g) || []).length;
+      return n;
+    }
+    function apply() {
+      if (typeof pages === 'undefined') return;
+      document.querySelectorAll('#content-area .page-section').forEach(function (sec) {
+        if (sec.querySelector(':scope > .page-count')) return;
+        var s = sec.querySelector('.sentence');
+        var p = s && s.dataset.page;
+        if (!p || !(p in pages)) return;
+        var d = document.createElement('div');
+        d.className = 'page-count';
+        d.innerHTML = '本頁<b>' + count(pages[p]) + '</b>字（不含標點）';
+        sec.appendChild(d);
+      });
+    }
+    window.addEventListener('load', function () {
+      apply();
+      var c = document.getElementById('content-area');
+      if (c && window.MutationObserver) new MutationObserver(apply).observe(c, { childList: true });
+    });
+    window.penPageCount = count;
+  })();
+</script>
 </body>
 </html>
