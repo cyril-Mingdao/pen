@@ -3454,7 +3454,7 @@ addEventListener('resize',sched);place();
         if (!p || !(p in pages)) return;
         var d = document.createElement('div');
         d.className = 'page-count';
-        d.innerHTML = '本頁<b>' + count(pages[p]) + '</b>字（不含標點）';
+        d.innerHTML = '本頁<b>' + count(pages[p]) + '</b>字';
         sec.appendChild(d);
       });
     }
