@@ -195,6 +195,10 @@
       background: #f4f4f4;
     }
 
+    /* clause-play v1：點課文只唸標點之間那一段 */
+    .sentence [data-cl].cl-hover { background: #fff8d6; border-radius: 4px; }
+    .sentence [data-cl].cl-on { background: var(--yellow); border-radius: 4px; }
+
     .sentence.playing {
       background: var(--yellow-soft);
       box-shadow: inset 4px 0 0 var(--black);
@@ -1285,7 +1289,7 @@
 
   <div class="player-bar" id="player-bar">
    <div class="player-info">
-    <div class="player-now" id="player-now">點課文句子前的 ▶ 就會唸這一句</div>
+    <div class="player-now" id="player-now">點 ▶ 唸整句；點課文唸標點之間那一段</div>
     <div class="player-seek">
      <span class="time" id="time-now">0:00</span>
      <input type="range" id="seekbar" min="0" max="189" step="0.1" value="0" aria-label="時間軸（可拖拉）">
@@ -1385,6 +1389,9 @@
       ]
     };
     /* ======================================================= */
+
+    /* 片段時間（clause_align.py 產生）：每句 g＝片段切點（原片秒數）、b＝切點落在第幾個標點後 */
+    const clauseTimes = {"40": [{"g": [29.6, 32.87, 36.04], "b": [1, 2, 3]}, {"g": [43.12, 48.3, 52.53], "b": [1, 2, 3]}, {"g": [63.11], "b": [1]}, {"g": [68.89, 71.91], "b": [1, 2]}], "41": [{"g": [84.32, 86.75, 90.14], "b": [1, 2, 3]}, {"g": [98.23, 101.94], "b": [1, 2]}], "42": [{"g": [109.17, 112.29, 114.98, 118.18], "b": [2, 3, 4, 5]}, {"g": [125.91, 129.19], "b": [1, 2]}, {"g": [137.75, 143.8, 146.88, 150.12], "b": [1, 2, 3, 4]}, {"g": [], "b": []}, {"g": [167.14, 172.09, 175.13], "b": [1, 2, 3]}, {"g": [183.49], "b": [1]}]};
 
     /* 逐詞臺羅（依真平第一冊「全羅版課文」）：[漢字, 臺羅, [音節…]]，順序＝該頁課文的漢字順序 */
     const tailo = {
@@ -1851,6 +1858,7 @@
     }
 
     function setPlayingEl(el) {
+      if (!el || el !== trackedEl) clearClauseOn();
       if (trackedEl === el) return;
       if (el && followScroll) scrollSentenceToCenter(el);
       if (trackedEl) {
@@ -1887,7 +1895,7 @@
       if (playerReady && player) {
         try { player.pauseVideo(); } catch (e) {}
       }
-      document.getElementById('player-now').textContent = '點課文句子前的 ▶ 就會唸這一句';
+      document.getElementById('player-now').textContent = '點 ▶ 唸整句；點課文唸標點之間那一段';
     }
 
     let pendingSegment = null;
@@ -1901,6 +1909,7 @@
       }
 
       clearWatch();
+      clearClauseOn();
       currentSeg = { start, end, el, seqIndex, label };
 
       setPlayingEl(el || null);
@@ -2033,6 +2042,96 @@
         }
       }
       playSentenceBySeq(seqIndex);
+    }
+
+    /* clause-play v1 */
+    /* ===== 點課文唸「標點之間」那一段 =====
+       clauseTimes[頁][句] = { g: [切點（原片秒數）…], b: [第 i 個切點在第幾個標點之後…] }
+       渲染完把句子裡每個字詞單位標上 data-cl（第幾段）：數它前面出現過幾個斷段標點，
+       再對照 b 決定段號（b 已排除「五、六」這類不停頓的頓號）。 */
+    const CLAUSE_PUNCT = /[，、；：。！？,;:!?…]/g;
+    function clauseInfo(s) {
+      const pg = (typeof clauseTimes !== 'undefined') ? clauseTimes[s.page] : null;
+      const c = pg ? pg[s.idx] : null;
+      return (c && c.g && c.g.length) ? c : null;
+    }
+    function markClauses() {
+      allSentences.forEach(s => {
+        const c = clauseInfo(s);
+        if (!c) return;
+        let count = 0;
+        const segOf = n => c.b.filter(x => x <= n).length;
+        const textOf = node => {
+          if (node.nodeType === 3) return node.nodeValue;
+          const clone = node.cloneNode(true);
+          clone.querySelectorAll('rt, .vocab-number').forEach(e => e.remove());
+          return clone.textContent;
+        };
+        Array.from(s.el.childNodes).forEach(node => {
+          if (node.nodeType === 1 && node.tagName === 'BUTTON') return;
+          const txt = textOf(node);
+          if (!txt || !txt.trim()) return;
+          let unit = node;
+          if (node.nodeType === 3) {
+            unit = document.createElement('span');
+            node.parentNode.insertBefore(unit, node);
+            unit.appendChild(node);
+          }
+          // 單位內若以標點開頭（例如「，其中」），標點算前一段，其餘算後一段：段號取單位第一個實字之前的標點數
+          const lead = txt.match(/^[^㐀-鿿豈-﫿A-Za-z0-9\ud840-\udbff]*/)[0];
+          const before = lead.length === txt.length ? count   // 純標點算前一段
+            : count + ((lead.match(CLAUSE_PUNCT) || []).length);
+          unit.dataset.cl = segOf(before);
+          count += (txt.match(CLAUSE_PUNCT) || []).length;
+        });
+        s.el.addEventListener('mouseover', e => {
+          const u = e.target.closest('[data-cl]');
+          s.el.querySelectorAll('.cl-hover').forEach(x => x.classList.remove('cl-hover'));
+          if (u && s.el.contains(u) && !e.target.closest('.vocabulary')) {
+            s.el.querySelectorAll(`[data-cl="${u.dataset.cl}"]`).forEach(x => x.classList.add('cl-hover'));
+          }
+        });
+        s.el.addEventListener('mouseleave', () => {
+          s.el.querySelectorAll('.cl-hover').forEach(x => x.classList.remove('cl-hover'));
+        });
+      });
+    }
+    function clearClauseOn() {
+      document.querySelectorAll('.cl-on').forEach(x => x.classList.remove('cl-on'));
+    }
+    function onClauseClick(seqIndex, ci) {
+      const s = allSentences[seqIndex];
+      if (!s) return;
+      const t = getTime(s.page, s.idx);
+      const c = clauseInfo(s);
+      if (!t || !c) { onSentenceClick(seqIndex); return; }
+      const start = ci === 0 ? t.start : c.g[ci - 1];
+      const end = ci >= c.g.length ? t.end : c.g[ci];
+      const key = seqIndex + ':' + ci;
+      let st = -1;
+      try { st = playerReady ? player.getPlayerState() : -1; } catch (e) {}
+      if (currentSeg && currentSeg.clause === key && playerReady) {
+        if (st === 1) {                                   // 正在唸這段 → 暫停
+          try { player.pauseVideo(); } catch (e) {}
+          return;
+        }
+        let now = 0;
+        try { now = player.getCurrentTime(); } catch (e) {}
+        if (st === 2 && now > start && now < end) {       // 暫停在這段中間 → 接著唸
+          try { player.playVideo(); } catch (e) {}
+          return;
+        }
+      }
+      const units = s.el.querySelectorAll(`[data-cl="${ci}"]`);
+      const label = Array.from(units).map(u => {
+        const k = u.cloneNode(true);
+        k.querySelectorAll('rt, .vocab-number').forEach(e => e.remove());
+        return k.textContent;
+      }).join('').trim();
+      playSegment(start, end, s.el, null, `第 ${s.page} 頁：${label.length > 20 ? label.slice(0, 20) + '…' : label}`, false);
+      if (currentSeg) currentSeg.clause = key;
+      clearClauseOn();
+      units.forEach(u => u.classList.add('cl-on'));
     }
 
     function playSentenceBySeq(seqIndex, follow) {
@@ -2200,8 +2299,11 @@
 
           allSentences.push({ page: pageNum, idx: idx, text: sentence.text, el: span });
 
-          span.addEventListener('click', function() {
-            onSentenceClick(seqIndex);
+          span.addEventListener('click', function(e) {
+            // ▶ 唸整句；點課文文字唸該段（clause-play）
+            const u = e.target.closest('[data-cl]');
+            if (u && !e.target.closest('.play-btn')) onClauseClick(seqIndex, +u.dataset.cl);
+            else onSentenceClick(seqIndex);
           });
 
           const statusDiv = document.createElement('div');
@@ -2228,6 +2330,7 @@
       // 臺羅標完才算得出每一句應有幾個音節（給跟讀評分的「音節數量」用）
       allSentences.forEach(s => { s.sylCount = countExpectedSyllables(s.el); });
       glueBreakingPunctuation(contentArea);
+      markClauses();
 
       // 保險：若課文改動使句數與時間戳陣列長度不符，補 null 對齊，避免陣列越界
       Object.keys(pages).forEach(p => {
