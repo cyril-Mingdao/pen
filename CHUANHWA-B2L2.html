@@ -1211,6 +1211,11 @@
       border: 2px solid currentColor; border-radius: 6px; padding: 0 .3em; white-space: nowrap; }
     .tooltip-content .vocab-ex, .tooltip-content .vocab-zh { font-family: tauhu-oo, sans-serif; }
     /* PEN-VOCAB-CSS:END */
+
+    /* VOCAB-TOUCH v1：生份字觸控範圍放大 */
+    .vocabulary { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .vocabulary::after { content: ''; position: absolute; inset: -8px -5px; }
+    .vocabulary:active { transform: none; }
   </style>
   <style>@view-transition { navigation: auto; }</style>
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
@@ -1591,6 +1596,41 @@
       }
     }
     /* PEN-VOCAB-EXTRA:END */
+    /* VOCAB-TOUCH v1：字卡放在擋住最少生份字的位置 */
+    function placeTooltipClear(tip, target) {
+      const v = target.closest ? target.closest('.vocabulary') : null;
+      if (!v || !tip.isConnected) return;
+      const r = v.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      const vw = document.documentElement.clientWidth, narrow = window.innerWidth <= 768, vTop = 10;
+      /* 底部固定的播放列：取畫面下方中央、固定定位的元件上緣 */
+      let vBot = window.innerHeight - 10;
+      for (let e = document.elementFromPoint(vw / 2, window.innerHeight - 3); e && e !== document.body; e = e.parentElement) {
+        if (getComputedStyle(e).position === 'fixed') { vBot = e.getBoundingClientRect().top - 10; break; }
+      }
+      const others = Array.from(document.querySelectorAll('.vocabulary')).map(x => x.getBoundingClientRect())
+        .filter(q => q.bottom > 0 && q.top < vBot && q.left !== r.left || q.top !== r.top);
+      const lefts = narrow ? [tip.getBoundingClientRect().left]
+        : [r.left, r.right - w, r.left + r.width / 2 - w / 2, r.right + 15, r.left - w - 15, vw - w - 10, 10];
+      const tops = [r.bottom + 10, r.top - h - 10, vTop, vBot - h, r.top];
+      const hit = (l, t, q, g) => l < q.right + g && l + w > q.left - g && t < q.bottom + g && t + h > q.top - g;
+      let best = null;
+      tops.forEach(t => lefts.forEach(l0 => {
+        const l = narrow ? l0 : Math.max(10, Math.min(l0, vw - w - 10));
+        if (t < vTop - 1 || t + h > vBot + 1 || hit(l, t, r, 4)) return;
+        /* 同一行的生份字最常接著點，擋到的扣分加重 */
+        const cost = others.reduce((s, q) => s + (hit(l, t, q, 2) ? (Math.abs(q.top - r.top) < 12 ? 6 : 1) : 0), 0)
+          + (Math.abs(l + w / 2 - (r.left + r.width / 2)) + Math.abs(t + h / 2 - (r.top + r.height / 2))) / 400;
+        if (!best || cost < best.cost) best = { l: l, t: t, cost: cost };
+      }));
+      if (!best) return;
+      if (!narrow) tip.style.left = (best.l + window.scrollX) + 'px';
+      tip.style.top = (best.t + window.scrollY) + 'px';
+    }
+    /* 點字卡以外的地方，字卡收起 */
+    document.addEventListener('click', e => {
+      const tip = document.querySelector('.tooltip');
+      if (tip && e.target.closest && !e.target.closest('.tooltip, .vocabulary')) tip.remove();
+    }, true);
     function showTooltip(event, word, roman, chinese, page, order) {
       const existingTooltip = document.querySelector('.tooltip');
       if (existingTooltip) {
@@ -1663,6 +1703,7 @@
         tooltip.style.left = left + 'px';
         tooltip.style.top = top + 'px';
         fitTooltipInView(tooltip, rect);
+        placeTooltipClear(tooltip, event.target);
       }, 0);
     }
 
